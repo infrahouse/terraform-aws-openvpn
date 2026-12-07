@@ -90,7 +90,7 @@ and module requirements in `.claude/TERRAFORM_MODULE_REQUIREMENTS.md`.**
 
 ```bash
 make bootstrap          # Install dev dependencies (pip, requirements.txt, git hooks)
-make lint               # Check formatting (yamllint + terraform fmt -check)
+make lint               # yamllint + terraform fmt -check, then checkov (.checkov.yml)
 make format             # Auto-format (terraform fmt + black tests portal)
 make docs               # Regenerate README.md via terraform-docs
 ```
