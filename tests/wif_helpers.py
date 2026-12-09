@@ -58,8 +58,9 @@ def google_credentials():
         pytest.fail(
             "No Google Application Default Credentials, but the openvpn module "
             "requires a google provider (v7.0.0+). Run "
-            "`gcloud auth application-default login` locally, or configure "
-            "google-github-actions/auth in CI."
+            "`gcloud auth application-default login` locally. In GitHub Actions "
+            "the tests build them from the job's OIDC token (tests/github_oidc.py), "
+            "which needs `permissions: id-token: write`."
         )
 
     project = project or adc_project
