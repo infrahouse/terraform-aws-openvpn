@@ -17,7 +17,8 @@ TEST_SELECTOR="aws6"
 
 # GCP project the module test creates the WIF resources in (the "OpenVPN"
 # project, which also hosts the portal OAuth client). The test requires GCP ADC
-# (gcloud auth application-default login, or google-github-actions/auth in CI).
+# (gcloud auth application-default login). In GitHub Actions the tests build
+# their own from the job's OIDC token (tests/github_oidc.py), for this project.
 # Override: GOOGLE_PROJECT=my-project make test-clean. From `gcloud projects list`.
 GOOGLE_PROJECT ?= openvpn-427715
 

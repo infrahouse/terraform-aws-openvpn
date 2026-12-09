@@ -290,6 +290,10 @@ bash setup-ci-gcp-auth.sh
 
 That step writes ADC the `google` provider (and the tests) pick up.
 
+This module's own CI does without the step: it calls infrahouse/workflows' module CI with no inputs, and its tests
+write the same credential configuration from the job's OIDC token, for the provider and service account the script
+creates (`tests/github_oidc.py`).
+
 ### 3. GCP resources (directory revocation)
 
 #### Created by Terraform

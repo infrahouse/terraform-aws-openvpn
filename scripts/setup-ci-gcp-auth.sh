@@ -9,14 +9,20 @@
 # pool, a provider, a service account, and IAM bindings). It is idempotent, so
 # re-running is safe.
 #
-# After it prints the two values at the end, add this step to
-# .github/workflows/terraform-CI.yml (after "Configure AWS Credentials"):
+# After it prints the two values at the end, add this step to your repository's
+# workflow (after "Configure AWS Credentials"):
 #
 #     - name: Configure GCP Credentials
 #       uses: google-github-actions/auth@v2
 #       with:
 #         workload_identity_provider: "<workload_identity_provider from below>"
 #         service_account: "<service_account from below>"
+#
+# terraform-aws-openvpn's own CI has no such step: it calls infrahouse/workflows'
+# module CI with no inputs, and its tests write the same credential configuration
+# from the job's OIDC token (tests/github_oidc.py, with this script's provider and
+# service account). The provider's attribute condition still holds there: a
+# reusable workflow's OIDC token keeps the caller's `repository` claim.
 #
 # Configuration (environment variables):
 #   GOOGLE_PROJECT        REQUIRED. GCP project ID the module deploys into.
