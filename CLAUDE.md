@@ -111,6 +111,20 @@ pytest -xvvs \
     tests/test_module.py
 ```
 
+The module needs a Google provider, so the tests need Google credentials:
+
+- **Workstation:** Application Default Credentials (`gcloud auth application-default login`); `make` sets
+  `GOOGLE_PROJECT`.
+- **CI:** `.github/workflows/terraform-CI.yml` calls infrahouse/workflows' module CI with no inputs (`make bootstrap`,
+  `make lint`, `make test`, Python 3.13, as `openvpn-tester`), so no workflow step authenticates to Google. The
+  session fixture `google_oidc_credentials` (`tests/conftest.py`) does: in a GitHub Actions job without
+  `GOOGLE_APPLICATION_CREDENTIALS`, `tests/github_oidc.py` writes Google's external-account credential
+  configuration from the job's OIDC token, for the `github-oidc` provider and `openvpn-tester@openvpn-427715`
+  (see `scripts/setup-ci-gcp-auth.sh`), and the fixture sets `GOOGLE_APPLICATION_CREDENTIALS` and `GOOGLE_PROJECT`
+  for the session. The file holds the job's OIDC request token: it is new, `0600`, in a new `0700` directory under
+  `RUNNER_TEMP`, never logged, and removed when the session ends. `tests/test_github_oidc.py` tests it without AWS.
+- `OPENVPN_CLIENT_SECRET` reaches `make test` from the repository's secret, through the caller's `secrets: inherit`.
+
 ### Releases
 
 Must be on `main` branch. Version tracked in `.bumpversion.cfg` and `locals.tf` (`module_version`).
@@ -137,7 +151,7 @@ This module uses other InfraHouse modules:
 4. **Run tests and clean resources:** Execute `make test-clean` to run pytest tests
    with instructions to destroy resources after the test
 5. **Create PR:** Use conventional commits format
-6. **CI/CD:** GitHub Actions will run `terraform plan` on PR
+6. **CI/CD:** GitHub Actions runs `make lint` and `make test` on the PR (infrahouse/workflows' module CI)
 7. **Merge:** After approval, merge triggers deployment
 
 ## Common Tasks
