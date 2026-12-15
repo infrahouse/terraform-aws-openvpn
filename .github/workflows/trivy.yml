@@ -2,6 +2,9 @@
 # Terraform misconfiguration scanning with Trivy (successor of the deprecated
 # tfsec). Intentional findings are suppressed inline with justified
 # #tfsec:ignore / #trivy:ignore comments next to the resources.
+#
+# The scan is infrahouse/workflows' trivy.yml, at v1, which pins the actions it runs.
+# The directories it skips are in trivy.yaml, which Trivy reads.
 name: Trivy Scan
 
 on:  # yamllint disable-line rule:truthy
@@ -13,14 +16,4 @@ permissions:
 
 jobs:
   trivy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: config
-          scan-ref: .
-          exit-code: '1'
-          # test_data is a test fixture, site is generated MkDocs output,
-          # portal is the Docker image source scanned by its own pipeline.
-          skip-dirs: test_data,site,portal
+    uses: infrahouse/workflows/.github/workflows/trivy.yml@v1

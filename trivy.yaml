@@ -1,0 +1,9 @@
+---
+# Trivy's configuration, which .github/workflows/trivy.yml's scan reads. Directories are relative to the repository.
+scan:
+  # test_data is a test fixture, site is generated MkDocs output,
+  # portal is the Docker image source scanned by its own pipeline.
+  skip-dirs:
+    - test_data
+    - site
+    - portal
